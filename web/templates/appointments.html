@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Записи на прийом</h1>
+
+<div style="display: flex; justify-content: flex-end; margin-bottom: 20px;">
+    <a href="/add_appointment"
+       style="
+           background-color: #27ae60;
+           color: white;
+           padding: 10px 20px;
+           border-radius: 6px;
+           text-decoration: none;
+           font-weight: bold;
+       ">
+        + Додати запис
+    </a>
+</div>
+
+
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Дата і час</th>
+        <th>Клієнт</th>
+        <th>Нотаріус</th>
+        <th>Послуга</th>
+        <th>Статус</th>
+        <th>Дії</th>
+    </tr>
+    {% for r in appointments %}
+    <tr>
+        <td>{{ r.appointment_id }}</td>
+        <td>{{ r.appointment_dt }}</td>
+        <td>{{ r.client_last }} {{ r.client_first }}</td>
+        <td>{{ r.notary_last }} {{ r.notary_first }}</td>
+        <td>{{ r.service_name }}</td>
+        <td>
+            <span class="badge-status status-{{ r.status }}">
+                {{ r.status }}
+            </span>
+        </td>
+
+        <td>
+            <a href="/edit_appointment/{{ r.appointment_id }}" style="text-decoration: none; margin-right: 10px;" title="Редагувати">✎</a>
+            <a href="/delete_appointment/{{ r.appointment_id }}" style="color: red; text-decoration: none;" onclick="return confirm('Видалити цей запис?');" title="Видалити">✕</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

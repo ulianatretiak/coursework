@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="card" style="max-width:520px; margin:40px auto;">
+
+    <img
+      src="/static/img/employees/{% if n.gender == 'female' %}female.png{% else %}male.png{% endif %}"
+      style="width:100%; border-radius:8px; margin-bottom:20px;"
+    >
+
+    <h2>{{ n.last_name }} {{ n.first_name }} {{ n.middle_name or "" }}</h2>
+
+    <p><strong>Ліцензія:</strong> {{ n.license_number }}</p>
+    <p><strong>Телефон:</strong> {{ n.phone }}</p>
+    <p><strong>Email:</strong> {{ n.email }}</p>
+
+    <hr style="margin:20px 0;">
+
+    <p><strong>Біографія:</strong></p>
+    <p>{{ n.biography }}</p>
+
+    <a href="/notaries" style="display:inline-block; margin-top:20px;">
+        ← Назад до списку
+    </a>
+
+</div>
+
+<a href="/delete_notary/{{ n.notary_id }}"
+   onclick="return confirm('Ви впевнені, що хочете видалити цього нотаріуса?');"
+   style="
+       display:inline-block;
+       margin-top:20px;
+       color:white;
+       background:#c0392b;
+       padding:10px 20px;
+       border-radius:5px;
+       text-decoration:none;
+   ">
+   Видалити нотаріуса
+</a>
+
+{% endblock %}

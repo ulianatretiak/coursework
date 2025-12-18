@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h1>Картка нотаріуса</h1>
+
+<div style="
+max-width:600px;
+background:#fff;
+padding:25px;
+border-radius:10px;
+box-shadow:0 10px 25px rgba(0,0,0,0.08);
+">
+
+<img
+src="/static/img/employees/{% if n.gender == 'female' %}female.png{% else %}male.png{% endif %}"
+style="width:100%; border-radius:10px; margin-bottom:20px;">
+
+<h2>{{ n.last_name }} {{ n.first_name }} {{ n.middle_name or "" }}</h2>
+
+<p><strong>Ліцензія:</strong> {{ n.license_number }}</p>
+<p><strong>Телефон:</strong> {{ n.phone }}</p>
+<p><strong>Email:</strong> {{ n.email }}</p>
+
+<hr style="margin:20px 0;">
+
+<p>{{ n.biography }}</p>
+
+<a href="/admin" class="btn" style="margin-top:20px; display:inline-block;">
+    ← Назад до списку
+</a>
+
+</div>
+
+{% endblock %}

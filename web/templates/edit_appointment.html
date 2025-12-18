@@ -1,0 +1,127 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div style="
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 30px;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+">
+
+    <h2 style="
+        text-align: center;
+        border-bottom: 2px solid #d4af37;
+        padding-bottom: 15px;
+        margin-bottom: 30px;
+    ">
+        Редагування запису
+    </h2>
+
+    <div style="
+        background-color: #f8f9fa;
+        padding: 20px;
+        margin-bottom: 25px;
+        border: 1px solid #e9ecef;
+        border-radius: 6px;
+    ">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+            <div>
+                <p><strong>Клієнт:</strong>
+                    {{ appointment.client_last }} {{ appointment.client_first }}
+                </p>
+                <p><strong>Послуга:</strong>
+                    {{ appointment.service_name }}
+                </p>
+            </div>
+            <div>
+                <p><strong>Нотаріус:</strong>
+                    {{ appointment.notary_last }} {{ appointment.notary_first }}
+                </p>
+                <p><strong>Поточна дата:</strong>
+                    {{ appointment.appointment_dt }}
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <form method="POST">
+
+        <div style="margin-bottom: 20px;">
+            <label for="status" style="font-weight: bold; display: block; margin-bottom: 8px;">
+                Статус:
+            </label>
+
+            <select
+                name="status"
+                id="status"
+                style="
+                    width: 100%;
+                    padding: 12px;
+                    border: 1px solid #ced4da;
+                    border-radius: 4px;
+                    font-size: 16px;
+                "
+            >
+                <option value="new" {{ 'selected' if appointment.status == 'new' else '' }}>
+                    NEW (Новий)
+                </option>
+
+                <option value="in_progress" {{ 'selected' if appointment.status == 'in_progress' else '' }}>
+                    IN PROGRESS (В роботі)
+                </option>
+
+                <option value="done" {{ 'selected' if appointment.status == 'done' else '' }}>
+                    DONE (Виконано)
+                </option>
+
+                <option value="cancelled" {{ 'selected' if appointment.status == 'cancelled' else '' }}>
+                    CANCELLED (Скасовано)
+                </option>
+            </select>
+        </div>
+
+        <div style="margin-bottom: 25px;">
+            <label for="notes" style="font-weight: bold; display: block; margin-bottom: 8px;">
+                Примітки:
+            </label>
+            <textarea
+                name="notes"
+                id="notes"
+                rows="6"
+                style="
+                    width: 100%;
+                    padding: 12px;
+                    border: 1px solid #ced4da;
+                    border-radius: 4px;
+                    font-size: 16px;
+                "
+            >{{ appointment.notes }}</textarea>
+        </div>
+
+        <div style="text-align: right;">
+            <a href="/appointments"
+               style="margin-right: 20px; text-decoration: none; color: gray; font-size: 16px;">
+                Скасувати
+            </a>
+            <button
+                type="submit"
+                style="
+                    background-color: #28a745;
+                    color: white;
+                    border: none;
+                    padding: 12px 30px;
+                    border-radius: 4px;
+                    cursor: pointer;
+                    font-size: 16px;
+                    font-weight: bold;
+                "
+            >
+                Зберегти зміни
+            </button>
+        </div>
+
+    </form>
+</div>
+{% endblock %}

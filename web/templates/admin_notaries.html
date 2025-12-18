@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h1>Адмін-панель: нотаріуси</h1>
+
+<a href="/admin/add_notary"
+   class="btn"
+   style="margin-bottom:20px; display:inline-block;">
+    + Додати працівника
+</a>
+
+<table>
+    <thead>
+        <tr>
+            <th>ПІБ</th>
+            <th>Ліцензія</th>
+            <th>Телефон</th>
+        </tr>
+    </thead>
+
+    <tbody>
+    {% for n in notaries %}
+        <tr
+            onclick="window.location.href='/admin/notary/{{ n.notary_id }}'"
+            style="cursor:pointer;"
+        >
+            <td>{{ n.last_name }} {{ n.first_name }} {{ n.middle_name or "" }}</td>
+            <td>{{ n.license_number }}</td>
+            <td>{{ n.phone }}</td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}

@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div style="max-width: 700px; margin: 40px auto; background: #fff; padding: 30px; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+
+    <h2 style="text-align:center; margin-bottom: 25px;">
+        Додати запис на прийом
+    </h2>
+
+    <form method="POST">
+
+        <div style="margin-bottom: 15px;">
+            <label>Клієнт:</label>
+            <select name="client_id" required style="width:100%; padding:10px;">
+                {% for c in clients %}
+                    <option value="{{ c.client_id }}">
+                        {{ c.last_name }} {{ c.first_name }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div style="margin-bottom: 15px;">
+            <label>Нотаріус:</label>
+            <select name="notary_id" required style="width:100%; padding:10px;">
+                {% for n in notaries %}
+                    <option value="{{ n.notary_id }}">
+                        {{ n.last_name }} {{ n.first_name }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div style="margin-bottom: 15px;">
+            <label>Послуга:</label>
+            <select name="service_id" required style="width:100%; padding:10px;">
+                {% for s in services %}
+                    <option value="{{ s.service_id }}">
+                        {{ s.service_name }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div style="margin-bottom: 15px;">
+            <label>Дата і час:</label>
+            <input type="datetime-local" name="appointment_dt" required style="width:100%; padding:10px;">
+        </div>
+
+        <div style="margin-bottom: 20px;">
+            <label>Примітки:</label>
+            <textarea name="notes" rows="4" style="width:100%; padding:10px;"></textarea>
+        </div>
+
+        <div style="text-align:right;">
+            <a href="/appointments" style="margin-right:20px; color:gray; text-decoration:none;">Скасувати</a>
+            <button type="submit" style="background:#27ae60; color:white; border:none; padding:10px 25px; border-radius:5px;">
+                Зберегти
+            </button>
+        </div>
+
+    </form>
+</div>
+{% endblock %}

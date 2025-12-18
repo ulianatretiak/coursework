@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Додати нового клієнта</h2>
+
+<form method="POST" style="max-width: 500px; margin-top: 20px;">
+    <div style="margin-bottom: 15px;">
+        <label>Прізвище:</label><br>
+        <input type="text" name="last_name" required style="width: 100%; padding: 8px;">
+    </div>
+    
+    <div style="margin-bottom: 15px;">
+        <label>Ім'я:</label><br>
+        <input type="text" name="first_name" required style="width: 100%; padding: 8px;">
+    </div>
+
+    <div style="margin-bottom: 15px;">
+        <label>По батькові:</label><br>
+        <input type="text" name="middle_name" style="width: 100%; padding: 8px;">
+    </div>
+
+    <div style="margin-bottom: 15px;">
+        <label>Серія та номер паспорта:</label><br>
+        <input type="text" name="passport" required style="width: 100%; padding: 8px;">
+    </div>
+
+    <div style="margin-bottom: 15px;">
+        <label>Телефон:</label><br>
+        <input type="text" name="phone" style="width: 100%; padding: 8px;">
+    </div>
+
+    <button type="submit" class="btn" style="cursor: pointer;">Зберегти клієнта</button>
+    <a href="/clients" style="margin-left: 20px;">Скасувати</a>
+</form>
+{% endblock %}

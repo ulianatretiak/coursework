@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div style="max-width: 1000px; margin: 30px auto;">
+
+    <h1>
+        {{ client.last_name }} {{ client.first_name }} {{ client.middle_name or "" }}
+    </h1>
+
+    <p><strong>Телефон:</strong> {{ client.phone }}</p>
+    <p><strong>Email:</strong> {{ client.email }}</p>
+
+    <hr style="margin: 30px 0;">
+
+    <h2>Історія звернень</h2>
+
+    {% if history %}
+    <table style="width:100%; border-collapse: collapse; margin-top:20px;">
+        <tr style="background:#f1f1f1;">
+            <th style="padding:10px;">Дата</th>
+            <th>Послуга</th>
+            <th>Нотаріус</th>
+            <th>Статус</th>
+            <th>Примітки</th>
+        </tr>
+
+        {% for h in history %}
+        <tr style="border-bottom:1px solid #ddd;">
+            <td style="padding:10px;">{{ h.appointment_dt }}</td>
+            <td>{{ h.service_name }}</td>
+            <td>{{ h.notary_last }} {{ h.notary_first }}</td>
+            <td>{{ h.status }}</td>
+            <td>{{ h.notes or "-" }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    {% else %}
+        <p style="margin-top:20px;">Клієнт ще не має звернень.</p>
+    {% endif %}
+
+</div>
+
+{% endblock %}

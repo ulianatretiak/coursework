@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Види нотаріальних послуг</h1>
+
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Назва послуги</th>
+        <th>Опис</th>
+        <th>Базовий тариф, грн</th>
+    </tr>
+    {% for s in services %}
+    <tr>
+        <td>{{ s.service_id }}</td>
+        <td>{{ s.service_name }}</td>
+        <td>{{ s.description }}</td>
+        <td>{{ "%.2f"|format(s.base_fee) }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

@@ -1,0 +1,144 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+    .form-container {
+        max-width: 700px;
+        margin: 40px auto;
+        padding: 0 20px;
+    }
+
+=    .form-title {
+        text-align: center;
+        color: #1a202c;
+        font-family: 'Playfair Display', serif;
+        margin-bottom: 40px;
+        font-size: 2.2rem;
+    }
+
+    .form-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 25px;
+    }
+
+    .full-width {
+        grid-column: span 2;
+    }
+
+    .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    label {
+        font-weight: 600;
+        font-size: 0.95rem;
+        color: #4a5568;
+    }
+
+    input, select, textarea {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 12px 16px;
+        border: 1px solid #cbd5e0;
+        border-radius: 6px;
+        font-size: 1rem;
+        background-color: #ffffff;
+        transition: all 0.3s ease;
+    }
+
+    input:focus, select:focus, textarea:focus {
+        outline: none;
+        border-color: #c5a065;
+        box-shadow: 0 0 0 3px rgba(197, 160, 101, 0.15);
+    }
+
+    .btn-submit {
+        background-color: #c5a065;
+        color: white;
+        padding: 14px 24px;
+        border: none;
+        border-radius: 6px;
+        font-size: 1rem;
+        font-weight: bold;
+        cursor: pointer;
+        width: 100%;
+        transition: background-color 0.2s;
+        margin-top: 10px;
+    }
+
+    .btn-submit:hover {
+        background-color: #b08d55;
+    }
+
+    @media (max-width: 600px) {
+        .form-grid {
+            grid-template-columns: 1fr;
+            gap: 15px;
+        }
+        .full-width {
+            grid-column: span 1;
+        }
+    }
+</style>
+
+<div class="form-container">
+    <h1 class="form-title">Додати працівника</h1>
+
+    <form method="post" class="form-grid">
+
+        <div class="form-group">
+            <label for="last_name">Прізвище</label>
+            <input id="last_name" name="last_name" required placeholder="Іванів">
+        </div>
+
+        <div class="form-group">
+            <label for="first_name">Імʼя</label>
+            <input id="first_name" name="first_name" required placeholder="Іван">
+        </div>
+
+        <div class="form-group">
+            <label for="middle_name">По батькові</label>
+            <input id="middle_name" name="middle_name" placeholder="Іванович">
+        </div>
+
+        <div class="form-group">
+            <label for="gender">Стать</label>
+            <select id="gender" name="gender" required>
+                <option value="" disabled selected>Оберіть стать</option>
+                <option value="male">Чоловік</option>
+                <option value="female">Жінка</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="license_number">Номер ліцензії</label>
+            <input id="license_number" name="license_number" required placeholder="№12345">
+        </div>
+
+        <div class="form-group">
+            <label for="phone">Телефон</label>
+            <input id="phone" name="phone" placeholder="+38 (099) ...">
+        </div>
+
+        <div class="form-group full-width">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" placeholder="example@mail.com">
+        </div>
+
+        <div class="form-group full-width">
+            <label for="biography">Біографія</label>
+            <textarea id="biography" name="biography" rows="5" required placeholder="Коротка інформація..."></textarea>
+        </div>
+
+        <div class="full-width">
+            <button class="btn-submit">Зберегти</button>
+        </div>
+
+    </form>
+</div>
+
+{% endblock %}

@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div style="text-align: center; margin-bottom: 40px;">
+    <h1>Ласкаво просимо до ProNotary</h1>
+    <p style="font-size: 18px; color: #7f8c8d; max-width: 700px; margin: 0 auto;">
+        Професійна автоматизована система управління нотаріальною діяльністю.
+        Надійність, законність та зручність для кожного клієнта.
+    </p>
+</div>
+
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 40px;">
+
+    <div>
+        <h3><i class="fas fa-info-circle" style="color: var(--secondary-color);"></i> Про систему</h3>
+        <p>
+            Ця інформаційна система розроблена для оптимізації роботи нотаріальної контори.
+            Вона дозволяє вести облік клієнтів, керувати записами на прийом та формувати
+            звітність по виконаних нотаріальних діях.
+        </p>
+        <ul style="list-style: none; padding: 0;">
+            <li style="margin-bottom: 10px;"><i class="fas fa-check" style="color: var(--success); margin-right: 10px;"></i> Безпечне зберігання даних</li>
+            <li style="margin-bottom: 10px;"><i class="fas fa-check" style="color: var(--success); margin-right: 10px;"></i> Швидкий пошук клієнтів</li>
+            <li style="margin-bottom: 10px;"><i class="fas fa-check" style="color: var(--success); margin-right: 10px;"></i> Контроль розкладу нотаріусів</li>
+        </ul>
+    </div>
+
+    <div style="background: #f8f9fa; padding: 25px; border-radius: 8px;">
+        <h3><i class="fas fa-bolt" style="color: var(--secondary-color);"></i> Швидкий доступ</h3>
+        <p>Перейдіть до необхідного розділу для початку роботи:</p>
+
+        <div style="display: flex; flex-direction: column; gap: 10px;">
+            <a href="/clients" style="text-decoration: none; color: var(--primary-color); font-weight: bold; padding: 10px; background: white; border-radius: 4px; border-left: 3px solid var(--secondary-color);">
+                <i class="fas fa-users"></i> База клієнтів
+            </a>
+            <a href="/appointments" style="text-decoration: none; color: var(--primary-color); font-weight: bold; padding: 10px; background: white; border-radius: 4px; border-left: 3px solid var(--primary-color);">
+                <i class="fas fa-calendar-check"></i> Журнал записів
+            </a>
+            <a href="/services" style="text-decoration: none; color: var(--primary-color); font-weight: bold; padding: 10px; background: white; border-radius: 4px; border-left: 3px solid #7f8c8d;">
+                <i class="fas fa-list"></i> Тарифи та послуги
+            </a>
+        </div>
+    </div>
+</div>
+
+<div style="margin-top: 40px; border-top: 1px solid #eee; padding-top: 20px; text-align: center;">
+    <p>
+        Для термінового зв'язку: <strong>+38 (097) 111-11-11</strong> або
+        <a href="mailto:info@pronotary.ua" style="color: var(--secondary-color);">info@pronotary.ua</a>
+    </p>
+</div>
+{% endblock %}

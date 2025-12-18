@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center;">
+    <h1>Клієнти</h1>
+    <a href="/add_client" class="btn"
+       style="background-color: #27ae60; text-decoration: none; color: white; padding: 10px 20px; border-radius: 5px;">
+        + Додати клієнта
+    </a>
+</div>
+
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>ПІБ</th>
+            <th>Паспорт</th>
+            <th>Телефон</th>
+            <th>Дії</th>
+        </tr>
+    </thead>
+    <tbody>
+
+    {% for c in clients %}
+    <tr>
+        <td>{{ c.client_id }}</td>
+
+        <td>
+            <a href="/clients/{{ c.client_id }}"
+               style="text-decoration: none; font-weight: 600;">
+                {{ c.last_name }} {{ c.first_name }} {{ c.middle_name }}
+            </a>
+        </td>
+
+        <td>{{ c.passport_no }}</td>
+        <td>{{ c.phone }}</td>
+
+        <td>
+            <a href="/delete_client/{{ c.client_id }}"
+               onclick="return confirm('Ви впевнені, що хочете видалити цього клієнта?');"
+               style="color: red; text-decoration: none; font-weight: bold;">
+               Видалити ✕
+            </a>
+        </td>
+    </tr>
+    {% endfor %}
+
+    </tbody>
+</table>
+{% endblock %}
